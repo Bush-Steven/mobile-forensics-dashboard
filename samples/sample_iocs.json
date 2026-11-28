@@ -1,0 +1,13 @@
+{
+  "_note": "Synthetic test data only. Domains use reserved example names. Not real indicators.",
+  "total_indicators": 6,
+  "category_counts": { "domains": 3, "processes": 2, "file_paths": 1 },
+  "indicators": [
+    { "category": "domains", "value": "test-indicator-one.example.com" },
+    { "category": "domains", "value": "test-indicator-two.example.net" },
+    { "category": "domains", "value": "test-indicator-three.example.org" },
+    { "category": "processes", "value": "com.example.fakeprocess.alpha" },
+    { "category": "processes", "value": "com.example.fakeprocess.beta" },
+    { "category": "file_paths", "value": "/sdcard/Download/example_sample.bin" }
+  ]
+}
