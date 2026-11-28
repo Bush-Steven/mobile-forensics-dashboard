@@ -10,11 +10,13 @@ A single-file, local-first case workbench for mobile forensics and threat-intell
 |---|---|
 | Overview | Case summary and counters driven by your records. The activity chart is illustrative sample data. |
 | Devices | Device inventory view, connection checklist, session label. |
-| Evidence Collection | Track collection records; paste a `sha256sum` manifest; **hash files in-browser (SHA-256)** and **verify files against the manifest**. |
+| Evidence Collection | Track collection records with **custodian and timestamp (chain of custody)**; paste a `sha256sum` manifest; **hash files in-browser (SHA-256)** and **verify files against the manifest**. |
 | IOC Intelligence | Load an MVT/STIX-style JSON summary, see category counts, search indicators. |
 | Artifact Analysis | Analyst notes with artifact, type and confidence level. |
-| Reports | Build a JSON report (records, manifest, notes, limitations); download or clear all case data. |
+| Reports | Build a JSON report (records, manifest, notes, audit log, limitations); **download JSON**, **print/export as PDF**, or clear all case data. |
 | Lab Assistant | Rule-based guidance on hashing, MVT limits, report structure and IOC interpretation. |
+
+Every meaningful action (adding/removing a record, saving a manifest, adding a note, labeling a device, loading an IOC file, generating a report) is written to an in-session **audit log**, timestamped and shown on the Reports page. The log is included in the JSON report and the printable report.
 
 Case data (records, notes, manifest, report fields) is saved in your browser's `localStorage` and restored on reload. Use **Reports → Clear case data** to wipe it.
 
@@ -47,8 +49,9 @@ Manual walkthrough using the bundled samples:
 2. **Hashing:** in *Evidence Collection*, choose `samples/evidence_sample.txt` and click *Add to manifest*. Cross-check with `sha256sum samples/evidence_sample.txt`. The values must match.
 3. **Verify:** edit one character in the file, re-select it, and click *Verify against manifest*. The result should read `MISMATCH`.
 4. **IOC:** in *IOC Intelligence*, click *Load JSON*, pick `samples/sample_iocs.json`, then search for `fakeprocess`. You should see 2 hits. The sample data is synthetic.
-5. **Report:** add a note in *Artifact Analysis*, then *Generate report JSON* and download it. Confirm the manifest and note are included.
-6. **Reset:** click *Clear case data* and confirm everything is emptied.
+5. **Report:** add a note in *Artifact Analysis*, then *Generate report JSON* and download it. Confirm the manifest, note and audit log are included.
+6. **PDF:** on the Reports page, click *Print / Save as PDF* and use your browser's print dialog to save it as a PDF. Confirm the custody table and audit log appear.
+7. **Reset:** click *Clear case data* and confirm everything, including the audit log, is emptied.
 
 ## IOC JSON format
 

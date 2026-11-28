@@ -70,3 +70,41 @@ test('resetCase clears storage and state', () => {
   assert.strictEqual(w.localStorage.getItem('bt_forensics_v1'), null);
   assert.strictEqual(w.eval('collection.length'), 0);
 });
+
+test('collection records capture custodian and timestamp, logged to audit trail', () => {
+  const w = load();
+  $(w, 'caseName').value = 'Custody test';
+  $(w, 'custodian').value = 'Agent Smith';
+  w.addCollection();
+  assert.strictEqual(w.eval('collection[0].custodian'), 'Agent Smith');
+  assert.ok(w.eval('collection[0].ts'));
+  assert.ok(w.eval('auditLog.length') >= 1);
+  assert.strictEqual(w.eval('auditLog[0].action'), 'Collection record added');
+});
+
+test('report JSON includes the audit log', () => {
+  const w = load();
+  $(w, 'caseName').value = 'x'; w.addCollection();
+  w.generateReport();
+  const r = JSON.parse($(w, 'reportPreview').textContent);
+  assert.ok(Array.isArray(r.audit_log));
+  assert.ok(r.audit_log.length >= 2); // record add + report generated
+});
+
+test('printReport builds a printable HTML document', () => {
+  const w = load();
+  $(w, 'caseName').value = 'x'; w.addCollection();
+  let written = '';
+  const fakeWin = { document: { write: (h) => { written = h; }, close: () => {} } };
+  w.window.open = () => fakeWin;
+  w.printReport();
+  assert.ok(written.includes('Chain of custody'));
+  assert.ok(written.includes('Audit log'));
+});
+
+test('resetCase also clears the audit log', () => {
+  const w = load();
+  $(w, 'caseName').value = 'x'; w.addCollection();
+  w.resetCase();
+  assert.strictEqual(w.eval('auditLog.length'), 0);
+});
